@@ -1,8 +1,13 @@
 #ifndef TIMER_H
 #define TIMER_H
 #include <iostream>
+#include <chrono>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
 
 using namespace std;
+using namespace chrono;
 
 // this class has preset timers that the user starts and knits during alloted time
 // include prompts for user to pick which time frame they would prefer working with
@@ -11,15 +16,25 @@ using namespace std;
 class Timer {
 
     private:
-        double time;
+        //double time;
         const double duration1;
         const double duration2;
         const double duration3;
 
+        double duration;
+        bool isRunning = false;
+
+        steady_clock::time_point startTime;
+        steady_clock::time_point endTime;
+        steady_clock::time_point elapsedTime;
+        steady_clock::time_point currentTime;
+
     public:
         void start();
         void stop();
-        Timer();
+        void pause();
+        void reset();
+        Timer(double duration);
         ~Timer();
 };
 
