@@ -11,15 +11,13 @@ class User {
 
     private:
         Project * project;
-        Yarn  * yarn;
-        Timer * time;
         double rowCount;
 
     public:
         User();
         ~User();
         void getUserInfo();
-        string setUserInfo(Project * p, Yarn * y, Timer * t);
+        string setUserInfo(Project * p);
         void getRowCount();
         double setRowCount(double x);
 

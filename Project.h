@@ -4,8 +4,17 @@
 
 using namespace std;
 
+class User;
+class Yarn;
+
 class Project{
-    
+    private:
+
+    public:
+        Project();
+        ~Project();
+        
+
 };
 
 #endif
