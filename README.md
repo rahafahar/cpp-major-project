@@ -42,6 +42,14 @@ classDiagram
         +setPlan(p : Planner) string
     }
 
+    class User {
+
+    }
+
+    class Project {
+        
+    }
+
 
 Planner --o Timer
 Planner --> Yarn

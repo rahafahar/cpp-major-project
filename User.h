@@ -5,7 +5,7 @@
 using namespace std;
 class Project;
 class Yarn;
-class Timer;
+
 
 class User {
 
@@ -17,9 +17,11 @@ class User {
         User();
         ~User();
         void getUserInfo();
-        string setUserInfo(Project * p);
+        string setUserInfo(string name);
         void getRowCount();
         double setRowCount(double x);
+        void getUserProject();
+        string setUserProject(Project * p);
 
 
         
