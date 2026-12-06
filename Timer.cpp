@@ -14,12 +14,13 @@ void Timer::start() {
     } else {
         isRunning = true;
         startTime = steady_clock::now();
+        
     }
     currentTime = steady_clock::now();
     elapsedTime = currentTime - startTime;
     minutes mins = duration_cast<minutes>(elapsedTime).count();
 
-    if(mins == duration){
+    if(mins = duration){
         stop();
     }
 }

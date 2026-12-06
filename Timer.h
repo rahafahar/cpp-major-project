@@ -5,6 +5,7 @@
 #include <thread>
 #include <mutex>
 #include <condition_variable>
+#include <array>
 
 using namespace std;
 using namespace chrono;
@@ -20,6 +21,8 @@ class Timer {
         const double duration1;
         const double duration2;
         const double duration3;
+
+        array <int, 3> presetTimers = {15, 25, 30};
 
         double duration;
         bool isRunning = false;
