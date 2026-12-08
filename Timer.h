@@ -18,13 +18,13 @@ class Timer {
 
     private:
         //double time;
-        const double duration1;
-        const double duration2;
-        const double duration3;
+        const double duration1 = 15;
+        const double duration2 = 20;
+        const double duration3 = 30;
 
         array <int, 3> presetTimers = {15, 25, 30};
 
-        double duration;
+        double duration = 0;
         bool isRunning = false;
 
         steady_clock::time_point startTime;
@@ -39,7 +39,7 @@ class Timer {
         void reset();
         Timer(double duration);
         ~Timer();
-        
+
 };
 
 #endif

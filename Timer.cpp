@@ -18,9 +18,10 @@ void Timer::start() {
     }
     currentTime = steady_clock::now();
     elapsedTime = currentTime - startTime;
-    minutes mins = duration_cast<minutes>(elapsedTime).count();
+    minutes mins = duration_cast<minutes>(elapsedTime);
+    mins.count();
 
-    if(mins = duration){
+    if(mins == duration){
         stop();
     }
 }

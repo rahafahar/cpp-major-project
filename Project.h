@@ -2,7 +2,7 @@
 #define PROJECT_H
 #include <iostream>
 
-
+#include "Pattern.h"
 
 using namespace std;
 
@@ -13,7 +13,7 @@ class Timer;
 class Project{
     private:
         string projectName;
-        Pattern pattern();
+        Pattern pattern;
         double completedRows = 0;
         double rowsPerSession;
         char size;

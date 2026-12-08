@@ -6,8 +6,16 @@
 class GaugeSwatch {
 
     private:
-        
+        double swatchWidth;
+        double swatchLength;
+        int stitchCount;
+        int rowCount;
     public:
-
+        GaugeSwatch(double w, double l);
+        void setStitchCount(int count);
+        double getStitchesPer10cm() const;
+        double getRowsPer10cm() const;
+        void setWdith(double w);
+        void setLength(double l);
 };
 #endif
