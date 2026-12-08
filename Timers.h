@@ -27,7 +27,7 @@ class Timers {
 
         steady_clock::time_point startTime;
         steady_clock::time_point endTime;
-        steady_clock::time_point elapsedTime;
+        steady_clock::duration elapsedTime;
         steady_clock::time_point currentTime;
 
     public:
@@ -38,6 +38,7 @@ class Timers {
         Timers(double duration);
         ~Timers();
         void selectInterval(int index);
+        void getElapsedMinutes();
 };
 
 #endif

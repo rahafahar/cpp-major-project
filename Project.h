@@ -2,30 +2,36 @@
 #define PROJECT_H
 #include <iostream>
 
+
+
 using namespace std;
 
-class User;
+class Pattern;
 class Yarn;
 class Timer;
 
 class Project{
     private:
         string projectName;
-        User * username;
-        Yarn * yarn;
-        double rowRate;
+        Pattern pattern();
+        double completedRows = 0;
+        double rowsPerSession;
+        char size;
+
         
       
     public:
         Project();
         ~Project();
-        void getProjectName();
-        string setProjectName(string p);
-        void getProjectInfo();
-        string setProjectInfo(Yarn * y, double time);
-        Project(User * user, Yarn * y, double time, string p);
-        double calculateRowRate();
-
+        Project(const string& name, const Pattern& p);
+        string getProjectName() const;
+        void setProjectName(string name);
+        void startProjectTimer();
+        double getProjectPace() const;
+        bool isCompleted();
+        void setProjectSize(char s);
+        void setRowsPerSession(double x);
+        double getCompletedRows();
 
         
 

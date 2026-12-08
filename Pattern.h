@@ -1,0 +1,28 @@
+#ifndef PATTERN_H
+#define PATTERN_H
+#include <iostream>
+
+using namespace std;
+
+class Pattern {
+
+    private:
+        string patternName;
+        int totalRows;
+        //GaugeSwatch patternSwatch;
+
+        double length;
+        double width;
+        double sleeveLength;
+
+    public:
+        void setPatternName(string name);
+        void setRowCount(int rows);
+        void setDimensions(double l, double w, double sleeve);
+        Pattern();
+        ~Pattern();
+       // void setSwatch(GaugeSwatch swatch);
+
+};
+
+#endif

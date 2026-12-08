@@ -11,29 +11,44 @@ Project::~Project() {
 
 }
 
-void Project::getProjectName() {
-    this->projectName;
-}
-
-string Project::setProjectName(string p) {
-    this->projectName = p;
-}
-
-void Project::getProjectInfo() {
-    this->rowRate;
-    this->yarn; 
-}
-
-string Project::setProjectInfo(Yarn * y, double time) {
-    this->rowRate = time;
-    this->yarn = y;
-}
-
-
-Project::Project(User * user, Yarn * y, double time, string p) {
-    username = user;
-    yarn = y;
-    rowRate = time;
-    projectName = p;
+Project::Project(const string& name, const Pattern& p) : projectName(name), pattern(p) {
 
 }
+
+string Project::getProjectName() const {
+    return projectName;
+}
+
+void Project::setProjectName(string name) {
+    projectName = name;
+}
+
+//void Project::startProjectTimer() {
+//    timer.start();
+//}
+
+double Project::getProjectPace() const {
+    return 0;
+}
+
+bool Project::isCompleted() {
+    if(rowsPerSession == completedRows) {
+        cout << "Congrats! You've successfully completed your project!" << endl;
+        return true;
+    }
+    return false;
+}
+
+void Project::setProjectSize(char s) {
+    size = s;
+}
+
+void Project::setRowsPerSession(double x) {
+    rowsPerSession = x;
+    completedRows += rowsPerSession;
+}
+
+double Project::getCompletedRows(){
+    return completedRows;
+}
+
