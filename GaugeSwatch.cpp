@@ -2,6 +2,10 @@
 
 using namespace std;
 
+GaugeSwatch::GaugeSwatch(){
+    
+}
+
 GaugeSwatch::GaugeSwatch(double w, double l) {
     swatchWidth = w;
     swatchLength = l;
@@ -25,4 +29,9 @@ void GaugeSwatch::setWdith(double w) {
 
 void GaugeSwatch::setLength(double l) {
     swatchLength = l;
+}
+
+
+void GaugeSwatch::setRowCount(int rows) {
+    rowCount = rows;
 }

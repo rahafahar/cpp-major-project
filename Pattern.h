@@ -22,6 +22,11 @@ class Pattern {
         Pattern();
         ~Pattern();
        // void setSwatch(GaugeSwatch swatch);
+       string getPatternName();
+       int getRowCount();
+       double getWidth();
+       double getLength();
+       double getSleeves();
 
 };
 

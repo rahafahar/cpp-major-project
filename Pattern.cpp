@@ -25,7 +25,24 @@ void Pattern::setDimensions(double l, double w, double sleeve) {
     sleeveLength = sleeve;
 }
 
-//void Pattern::setSwatch(GaugeSwatch swatch) {
+string Pattern::getPatternName() {
+    return patternName;
+}
+int Pattern::getRowCount() {
+    return totalRows;
+}
+double Pattern::getWidth() {
+    
+    return  width;
+}
 
-//}
+double Pattern::getLength() {
+    
+    return  length;
+}
+
+double Pattern::getSleeves() {
+    
+    return  sleeveLength;
+}
 

@@ -3,12 +3,11 @@
 #include <iostream>
 
 #include "Pattern.h"
+#include "GaugeSwatch.h"
 
 using namespace std;
 
-class Pattern;
-class Yarn;
-class Timer;
+
 
 class Project{
     private:
@@ -17,6 +16,8 @@ class Project{
         double completedRows = 0;
         double rowsPerSession;
         char size;
+        GaugeSwatch userSwatch; 
+
 
         
       
@@ -32,6 +33,7 @@ class Project{
         void setProjectSize(char s);
         void setRowsPerSession(double x);
         double getCompletedRows();
+        void displayProjectInfo();
 
         
 

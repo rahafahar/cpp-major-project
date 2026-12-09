@@ -11,11 +11,13 @@ class GaugeSwatch {
         int stitchCount;
         int rowCount;
     public:
+        GaugeSwatch();
         GaugeSwatch(double w, double l);
         void setStitchCount(int count);
         double getStitchesPer10cm() const;
         double getRowsPer10cm() const;
         void setWdith(double w);
         void setLength(double l);
+        void setRowCount(int rows);
 };
 #endif

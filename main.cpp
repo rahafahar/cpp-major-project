@@ -1,5 +1,6 @@
 #include "Pattern.h"
 #include "Project.h"
+#include "GaugeSwatch.h"
 
 #include <iostream>
 
@@ -13,6 +14,12 @@ int main() {
     string input;
     string pName;
     char userSize;
+    double patternSwatchWidth;
+    double patternSwatchLength;
+    int stCount;
+    int rowCount;
+
+
 
 
     cout << "program is runnning" << endl;
@@ -35,6 +42,29 @@ int main() {
         cout << "Enter the size of your project" << endl;
         cin >> userSize;
         userProject.setProjectSize(userSize);
+
+        cout <<  "What is the width of the gauge swatch on your pattern? " ;
+        cin >> patternSwatchWidth;
+        
+        cout <<  "What is the length of the gauge swatch on your pattern? " ;
+        cin >> patternSwatchLength;
+
+        GaugeSwatch userSwatch(patternSwatchWidth, patternSwatchLength);
+
+        cout <<  "What is the number of stitches in the gauge swatch on your pattern? " ;
+        cin >> stCount;
+
+        userSwatch.setStitchCount(stCount);
+
+        cout <<  "What is the number of rows in the gauge swatch on your pattern? " ;
+        cin >> rowCount;
+
+        userSwatch.setStitchCount(rowCount);
+
+        userProject.displayProjectInfo();
+
+
+
         
 
   // }
