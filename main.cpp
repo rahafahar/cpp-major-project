@@ -89,6 +89,7 @@ int main() {
         userSwatch.setStitchCount(rowCount);
 
         userProject.displayProjectInfo();
+        cout << "\n\nDone. Verify your information, if in"
 
 
 

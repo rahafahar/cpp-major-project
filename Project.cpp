@@ -62,5 +62,6 @@ void Project::displayProjectInfo() {
     cout << "Pattern: "<< pattern.getPatternName() << endl;
     cout << "Rows in 10 cm to be met: " << (*userSwatch).getRowsPer10cm() << endl;
     cout << "Stitches per 10cm to be met: " << (*userSwatch).getStitchesPer10cm() << endl;
+    
 
 }
