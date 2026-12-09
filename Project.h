@@ -16,7 +16,7 @@ class Project{
         double completedRows = 0;
         double rowsPerSession;
         char size;
-        GaugeSwatch userSwatch; 
+        GaugeSwatch* userSwatch; 
 
 
         
@@ -33,7 +33,9 @@ class Project{
         void setProjectSize(char s);
         void setRowsPerSession(double x);
         double getCompletedRows();
+        void setGaugeSwatch(GaugeSwatch * givenSwatch);
         void displayProjectInfo();
+
 
         
 
