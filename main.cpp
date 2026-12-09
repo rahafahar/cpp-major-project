@@ -20,7 +20,7 @@ int main() {
     int rowCount;
 
 
-    cout << "program is runnning" << endl;
+    
 
 
 
@@ -43,7 +43,7 @@ int main() {
         
        // cout << userProject.getProjectName() << endl;
 
-        cout << "Enter the size of your project" << endl;
+        cout << "Enter the size of your project: " ;
         cin >> userSize;
         userProject.setProjectSize(userSize);
 
@@ -55,6 +55,8 @@ int main() {
 
         GaugeSwatch userSwatch(patternSwatchWidth, patternSwatchLength);
 
+        userProject.setGaugeSwatch(&userSwatch);
+
         cout <<  "What is the number of stitches in the gauge swatch on your pattern? " ;
         cin >> stCount;
 
@@ -63,10 +65,13 @@ int main() {
         cout <<  "What is the number of rows in the gauge swatch on your pattern? " ;
         cin >> rowCount;
 
-        userSwatch.setStitchCount(rowCount);
+        userSwatch.setRowCount(rowCount);
 
+        cout << "\n\n" ;
         userProject.displayProjectInfo();
-        cout << "\n\nDone. Verify your information." << endl;
+
+      
+        cout << "\n\nDone. Verify your information.\n\n" << endl;
 
 
 

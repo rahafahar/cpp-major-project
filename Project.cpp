@@ -56,12 +56,26 @@ void Project::setGaugeSwatch(GaugeSwatch * givenSwatch) {
     userSwatch = givenSwatch;
 }
 
+double Project::getGaugeSwatchRows() const {
+    if(userSwatch != nullptr) {
+        return userSwatch->getRowsPer10cm();
+    }
+    return 0;
+}
+
+double Project::getGaugeSwatchStitches() const {
+    if(userSwatch != nullptr) {
+        return userSwatch->getStitchesPer10cm();
+    }
+    return 0;
+}
+
 void Project::displayProjectInfo() {
     cout << "This is your project information: " << endl;
-    cout << "Project Name: "<< getProjectName << endl;
+    cout << "Project Name: "<< getProjectName() << endl;
     cout << "Pattern: "<< pattern.getPatternName() << endl;
-    cout << "Rows in 10 cm to be met: " << (*userSwatch).getRowsPer10cm() << endl;
-    cout << "Stitches per 10cm to be met: " << (*userSwatch).getStitchesPer10cm() << endl;
+    cout << "You will knit about " << getGaugeSwatchRows() <<  " rows to complete gauge, and " ;
+    cout << "each row should have " << getGaugeSwatchStitches() << " stitches." << endl;
     
-
+    
 }
