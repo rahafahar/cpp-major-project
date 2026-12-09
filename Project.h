@@ -3,10 +3,7 @@
 #include <iostream>
 
 #include "Pattern.h"
-<<<<<<< HEAD
 #include "GaugeSwatch.h"
-=======
->>>>>>> 5c3249d ("commit to test files sync")
 
 using namespace std;
 
