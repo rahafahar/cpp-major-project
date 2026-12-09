@@ -10,6 +10,9 @@ Pattern::Pattern() {
 Pattern:: ~Pattern() {
 
 }
+Pattern::Pattern(string pName) {
+    patternName = pName;
+}
 
 void Pattern::setPatternName(string name) {
     patternName = name;

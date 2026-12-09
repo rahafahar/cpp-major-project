@@ -11,6 +11,7 @@ class GaugeSwatch {
         int stitchCount;
         int rowCount;
     public:
+<<<<<<< HEAD
         GaugeSwatch();
         GaugeSwatch(double w, double l);
         void setStitchCount(int count);
@@ -19,5 +20,9 @@ class GaugeSwatch {
         void setWdith(double w);
         void setLength(double l);
         void setRowCount(int rows);
+=======
+    
+
+>>>>>>> 5c3249d ("commit to test files sync")
 };
 #endif

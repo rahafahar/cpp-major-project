@@ -14,10 +14,37 @@ int main() {
     string input;
     string pName;
     char userSize;
+<<<<<<< HEAD
     double patternSwatchWidth;
     double patternSwatchLength;
     int stCount;
     int rowCount;
+=======
+
+
+    cout << "program is runnning" << endl;
+
+  //  while(isRunning){
+        cout << "Enter project name: " ;
+        getline(cin, input);
+
+        cout << "enter pattern name: " ;
+        getline(cin, pName);
+
+        
+        Pattern userPattern(pName);
+
+        Project userProject(input, userPattern);
+        
+       // cout << userProject.getProjectName() << endl;
+
+        cout << "Enter the size of your project" << endl;
+        cin >> userSize;
+        
+        
+
+ //  }
+>>>>>>> 5c3249d ("commit to test files sync")
 
 
 
