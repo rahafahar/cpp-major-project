@@ -21,7 +21,7 @@ int main() {
         cout << "Enter project name: " ;
         getline(cin, input);
 
-        cout << "enter pattern name: " ;
+        cout << "Enter pattern name: " ;
         getline(cin, pName);
 
         
