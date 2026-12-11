@@ -1,45 +1,42 @@
 #ifndef TIMER_H
 #define TIMER_H
-#include <iostream>
+
 #include <chrono>
-#include <thread>
-#include <mutex>
 #include <condition_variable>
-#include <array>
-
-using namespace std;
-using namespace chrono;
-
-// this class has preset timers that the user starts and knits during alloted time
-// include prompts for user to pick which time frame they would prefer working with
-// stores row-per-Xminutes user knits (? or maybe somewhere else tbd)
+#include <mutex>
+#include <thread>
 
 class Timer {
+private:
+    using Clock = std::chrono::steady_clock;
 
-    private:
-        //double time;
-        const double duration1 = 15;
-        const double duration2 = 20;
-        const double duration3 = 30;
+    const std::chrono::seconds duration;
+    std::chrono::seconds remaining;
+    Clock::time_point startedAt;
+    bool running = false;
+    bool finished = false;
+    bool shuttingDown = false;
+    mutable std::mutex mutex;
+    std::condition_variable condition;
+    std::thread worker;
 
-        array <int, 3> presetTimers = {15, 25, 30};
+    void run();
 
-        double duration = 0;
-        bool isRunning = false;
+public:
+    // Preset choices 1, 2, and 3 select 20, 30, and 40 minutes.
+    explicit Timer(int presetChoice);
+    ~Timer();
 
-        steady_clock::time_point startTime;
-        steady_clock::time_point endTime;
-        steady_clock::duration elapsedTime;
-        steady_clock::time_point currentTime;
+    Timer(const Timer&) = delete;
+    Timer& operator=(const Timer&) = delete;
 
-    public:
-        void start();
-        void stop();
-        void pause();
-        void reset();
-        Timer(double duration);
-        ~Timer();
-
+    void start();
+    void stop();
+    void pause();
+    void reset();
+    bool isRunning() const;
+    bool isFinished() const;
+    std::chrono::seconds getRemainingTime() const;
 };
 
 #endif

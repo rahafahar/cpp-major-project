@@ -1,80 +1,143 @@
 #include "Timer.h"
-#include <iostream>
-#include <chrono>
-#include <thread>
-#include <mutex>
-#include <condition_variable>
 
-using namespace std;
-using namespace chrono;
+#include <stdexcept>
+
+namespace {
+
+std::chrono::seconds presetDuration(int presetChoice) {
+    switch (presetChoice) {
+        case 1:
+            return std::chrono::minutes(20);
+        case 2:
+            return std::chrono::minutes(30);
+        case 3:
+            return std::chrono::minutes(40);
+        default:
+            throw std::invalid_argument("Choose timer preset 1, 2, or 3.");
+    }
+}
+
+} // namespace
+
+Timer::Timer(int presetChoice)
+    : duration(presetDuration(presetChoice)),
+      remaining(duration),
+      worker(&Timer::run, this) {
+}
+
+Timer::~Timer() {
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        shuttingDown = true;
+        running = false;
+    }
+    condition.notify_one();
+    if (worker.joinable()) {
+        worker.join();
+    }
+}
 
 void Timer::start() {
-    if(isRunning == true){
-        return;
-    } else {
-        isRunning = true;
-        startTime = steady_clock::now();
-        
-    }
-    currentTime = steady_clock::now();
-    elapsedTime = currentTime - startTime;
-    minutes mins = duration_cast<minutes>(elapsedTime);
-    mins.count();
-
-    if(mins == duration){
-        stop();
-    }
-}
-void Timer::stop() {
-    if(isRunning == false){
-        return;    
-    } else {
-        isRunning = false;
-        endTime = steady_clock::now();
-        cout << "Time is up! " << endl;
-    }
-    return;
-}
-
-void Timer::pause() {
-     if(isRunning == false){
-        return;    
-    } else {
-        isRunning = false;
-        elapsedTime = steady_clock::now();
-        
-        double elapsed = duration_cast<minutes>(elapsedTime).count();
-
-        cout << "Timer paused. " << endl;
-        cout << "Time left: " << duration - elapsed << " minutes." << endl;
-    }
-    return;
-}
-
-void Timer::reset() {
-    stop();
-    startTime = steady_clock::now();
-}
-
-Timer::Timer(double duration) {
-   while(isRunning != false) {
-        if(duration == 1){
-            this->duration = 20;
-        }
-        else if(duration == 2){
-            this->duration = 30;
-        }
-        else if(duration == 3){
-            this->duration = 40;
-        } else {
-            cout << "Please select one of the preset time frames. Try again. " << endl;
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (running || finished || shuttingDown || remaining <= Clock::duration::zero()) {
             return;
         }
 
-   } 
-    
-   
-
+        startedAt = Clock::now();
+        running = true;
+    }
+    condition.notify_one();
 }
 
- 
+void Timer::stop() {
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (!running) {
+            return;
+        }
+
+        running = false;
+        remaining = Clock::duration::zero();
+        finished = true;
+    }
+    condition.notify_one();
+}
+
+void Timer::pause() {
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (!running) {
+            return;
+        }
+
+        const auto elapsed = Clock::now() - startedAt;
+        if (elapsed >= remaining) {
+            remaining = Clock::duration::zero();
+            finished = true;
+        } else {
+            remaining -= elapsed;
+        }
+        running = false;
+    }
+    condition.notify_one();
+}
+
+void Timer::reset() {
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        if (shuttingDown) {
+            return;
+        }
+
+        running = false;
+        finished = false;
+        remaining = duration;
+    }
+    condition.notify_one();
+}
+
+bool Timer::isRunning() const {
+    std::lock_guard<std::mutex> lock(mutex);
+    return running;
+}
+
+bool Timer::isFinished() const {
+    std::lock_guard<std::mutex> lock(mutex);
+    return finished;
+}
+
+std::chrono::seconds Timer::getRemainingTime() const {
+    std::lock_guard<std::mutex> lock(mutex);
+    auto timeLeft = remaining;
+    if (running) {
+        const auto elapsed = Clock::now() - startedAt;
+        timeLeft = elapsed >= remaining ? Clock::duration::zero() : remaining - elapsed;
+    }
+
+    return std::chrono::ceil<std::chrono::seconds>(timeLeft);
+}
+
+void Timer::run() {
+    std::unique_lock<std::mutex> lock(mutex);
+    while (!shuttingDown) {
+        condition.wait(lock, [this] { return shuttingDown || running; });
+        if (shuttingDown) {
+            break;
+        }
+
+        const auto deadline = startedAt + remaining;
+        const auto observedStart = startedAt;
+        const bool interrupted = condition.wait_until(lock, deadline, [this, observedStart] {
+            return shuttingDown || !running || startedAt != observedStart;
+        });
+
+        if (interrupted) {
+            continue;
+        }
+
+        remaining = Clock::duration::zero();
+        running = false;
+        finished = true;
+    }
+}
