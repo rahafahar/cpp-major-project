@@ -7,7 +7,7 @@ namespace {
 std::chrono::seconds presetDuration(int presetChoice) {
     switch (presetChoice) {
         case 1:
-            return std::chrono::minutes(1);
+            return std::chrono::minutes(20);
         case 2:
             return std::chrono::minutes(30);
         case 3:

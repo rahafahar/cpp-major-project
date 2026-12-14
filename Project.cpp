@@ -82,8 +82,7 @@ void Project::displayProjectInfo() {
 
 void Project::calculate(const Timer& timer) {
     (void)timer;
-}
-
+}|:               
 void Project::recordPace(const Timer& timer, double rows) {
     if (!timer.isFinished() || rows < 0) {
         return;
