@@ -4,6 +4,7 @@
 
 #include "Pattern.h"
 #include "GaugeSwatch.h"
+#include "Pace.h"
 
 using namespace std;
 
@@ -17,6 +18,7 @@ class Project{
         double rowsPerSession;
         char size;
         GaugeSwatch* userSwatch = nullptr; 
+        Pace pace;
 
 
         
@@ -37,6 +39,8 @@ class Project{
         double getGaugeSwatchRows() const;
         double getGaugeSwatchStitches() const;
         void displayProjectInfo();
+        void calculate(const Timer& timer);
+        void recordPace(const Timer& timer, double rows);
 
 
         

@@ -2,6 +2,8 @@
 #define PATTERN_H
 #include <iostream>
 
+#include "Timer.h"
+
 using namespace std;
 
 class Pattern {
@@ -28,6 +30,7 @@ class Pattern {
        double getWidth();
        double getLength();
        double getSleeves();
+      
 
 };
 

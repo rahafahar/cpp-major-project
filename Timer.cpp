@@ -7,7 +7,7 @@ namespace {
 std::chrono::seconds presetDuration(int presetChoice) {
     switch (presetChoice) {
         case 1:
-            return std::chrono::minutes(20);
+            return std::chrono::minutes(1);
         case 2:
             return std::chrono::minutes(30);
         case 3:
@@ -53,7 +53,7 @@ void Timer::start() {
 void Timer::stop() {
     {
         std::lock_guard<std::mutex> lock(mutex);
-        if (!running) {
+        if (finished || shuttingDown) {
             return;
         }
 
@@ -115,7 +115,17 @@ std::chrono::seconds Timer::getRemainingTime() const {
         timeLeft = elapsed >= remaining ? Clock::duration::zero() : remaining - elapsed;
     }
 
-    return std::chrono::ceil<std::chrono::seconds>(timeLeft);
+    std::chrono::seconds wholeSeconds =
+        std::chrono::duration_cast<std::chrono::seconds>(timeLeft);
+    if (wholeSeconds < timeLeft) {
+        wholeSeconds += std::chrono::seconds(1);
+    }
+    return wholeSeconds;
+}
+
+std::chrono::seconds Timer::getDuration() const {
+    std::lock_guard<std::mutex> lock(mutex);
+    return duration;
 }
 
 void Timer::run() {

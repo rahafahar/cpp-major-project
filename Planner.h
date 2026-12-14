@@ -18,7 +18,7 @@ class Planner {
     private:
         double days;
         double weeks;
-        void calculate(Timer t);
+        //void calculate(Timer t);
         
 
     public:

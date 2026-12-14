@@ -28,7 +28,7 @@ void Project::setProjectName(string name) {
 //}
 
 double Project::getProjectPace() const {
-    return 0;
+    return pace.getRowsPerMinute();
 }
 
 bool Project::isCompleted() {
@@ -78,4 +78,21 @@ void Project::displayProjectInfo() {
     cout << "each row should have " << getGaugeSwatchStitches() << " stitches." << endl;
     
     
+}
+
+void Project::calculate(const Timer& timer) {
+    (void)timer;
+}
+
+void Project::recordPace(const Timer& timer, double rows) {
+    if (!timer.isFinished() || rows < 0) {
+        return;
+    }
+
+    const double minutes =
+        static_cast<double>(timer.getDuration().count()) / 60.0;
+
+    pace.setSession(rows, minutes);
+    completedRows += rows;
+    rowsPerSession = rows;
 }

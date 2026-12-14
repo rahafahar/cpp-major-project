@@ -1,6 +1,7 @@
 #include "Pattern.h"
 #include "Project.h"
 #include "GaugeSwatch.h"
+#include "Timer.h"
 
 #include <iostream>
 
@@ -8,8 +9,6 @@ using namespace std;
 
 
 int main() {
-
-    bool isRunning = true;
 
     string input;
     string pName;
@@ -71,13 +70,72 @@ int main() {
         userProject.displayProjectInfo();
 
       
-        cout << "\n\nDone. Verify your information.\n\n" << endl;
+        cout << "\n\nTime to start to your timer to calculate your pace.\n\n" << endl;
 
+        int presetChoice;
+        cout << "Choose a timer preset (1 = 20 min, 2 = 30 min, 3 = 40 min): ";
+        if (!(cin >> presetChoice) || presetChoice < 1 || presetChoice > 3) {
+            cerr << "Please enter 1, 2, or 3." << endl;
+            return 1;
+        }
 
+        Timer timer(presetChoice);
+        timer.start();
 
-        
+        bool stoppedEarly = false;
+        while (!timer.isFinished()) {
+            cout << "Time remaining: " << timer.getRemainingTime().count()
+                 << " seconds. Enter p=pause, r=resume, x=restart, "
+                    "s=stop, or w=wait/check: ";
 
-  // }
+            char action;
+            if (!(cin >> action)) {
+                return 1;
+            }
+
+            if (timer.isFinished()) {
+                break;
+            }
+
+            switch (action) {
+                case 'p':
+                    timer.pause();
+                    break;
+                case 'r':
+                    timer.start();
+                    break;
+                case 'x':
+                    timer.reset();
+                    timer.start();
+                    break;
+                case 's':
+                    timer.stop();
+                    stoppedEarly = true;
+                    break;
+                case 'w':
+                    break;
+                default:
+                    cout << "Unknown timer command." << endl;
+                    break;
+            }
+        }
+
+        if (stoppedEarly) {
+            cout << "Timer stopped. No pace was recorded." << endl;
+            return 0;
+        }
+
+        double rows;
+        cout << "Time is up. How many rows did you knit? ";
+        if (!(cin >> rows) || rows < 0) {
+            cerr << "Please enter a non-negative number of rows." << endl;
+            return 1;
+        }
+
+        userProject.recordPace(timer, rows);
+        cout << "Your pace: " << userProject.getProjectPace()
+             << " rows per minute." << endl;
+
     return 0;
 }
 

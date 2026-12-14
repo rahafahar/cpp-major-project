@@ -11,7 +11,7 @@ private:
     using Clock = std::chrono::steady_clock;
 
     const std::chrono::seconds duration;
-    std::chrono::seconds remaining;
+    Clock::duration remaining;
     Clock::time_point startedAt;
     bool running = false;
     bool finished = false;
@@ -37,6 +37,7 @@ public:
     bool isRunning() const;
     bool isFinished() const;
     std::chrono::seconds getRemainingTime() const;
+    std::chrono::seconds getDuration() const;
 };
 
 #endif
