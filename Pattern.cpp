@@ -31,7 +31,7 @@ void Pattern::setDimensions(double l, double w, double sleeve) {
 string Pattern::getPatternName() {
     return patternName;
 }
-int Pattern::getRowCount() {
+int Pattern::getRowCount() const {
     return totalRows;
 }
 double Pattern::getWidth() {

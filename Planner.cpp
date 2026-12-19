@@ -41,7 +41,7 @@ void Planner::calculate() {
 
     const double pace = project->getProjectPace();
     const double remainingRows =
-        static_cast<double>(project->getProjectRows()) -
+        static_cast<double>(project->getProjectRows()) - 
         project->getCompletedRows();
 
     if (remainingRows <= 0) {
@@ -110,4 +110,5 @@ double Planner::getEstimatedMinutesToFinish() const {
 
 string Planner::getPlanText() const {
     return plan;
+
 }

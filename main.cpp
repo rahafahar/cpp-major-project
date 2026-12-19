@@ -3,6 +3,8 @@
 #include "GaugeSwatch.h"
 #include "Timer.h"
 #include "Planner.h"
+#include "Pace.h"
+
 
 #include <iostream>
 
@@ -19,6 +21,7 @@ int main() {
     int stCount;
     int rowCount;
     int projectRows;
+    double sessionRows;
 
 
     
@@ -100,6 +103,7 @@ int main() {
             }
 
             if (timer.isFinished()) {
+            
                 break;
             }
 
@@ -132,7 +136,7 @@ int main() {
         }
 
         double rows;
-        cout << "Time is up. How many rows did you knit? ";
+        cout << "How many rows did you knit? ";
         if (!(cin >> rows) || rows < 0) {
             cerr << "Please enter a non-negative number of rows." << endl;
             return 1;
@@ -152,6 +156,13 @@ int main() {
         Planner planner(userProject);
         planner.getPlan(finishDays);
         cout << planner.setPlan(planner) << endl;
+
+        cout << "\n\nEnter rows you've knit on today's knitting session: " << endl;
+        cin >> sessionRows;
+        userProject.setRowsPerSession(sessionRows);
+        cout << "You have completed " << userProject.getCompletedRows() << " rows so far!" << endl;
+        cout << "Progress is good, but don't forget to take breaks and not knit more than the plan states per day." << endl;
+
 
     return 0;
 }

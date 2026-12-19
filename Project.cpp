@@ -48,7 +48,7 @@ void Project::setRowsPerSession(double x) {
     completedRows += rowsPerSession;
 }
 
-double Project::getCompletedRows(){
+double Project::getCompletedRows() const {
     return completedRows;
 }
 

@@ -34,7 +34,7 @@ class Project{
         bool isCompleted();
         void setProjectSize(char s);
         void setRowsPerSession(double x);
-        double getCompletedRows();
+        double getCompletedRows() const;
         void setGaugeSwatch(GaugeSwatch * givenSwatch);
         double getGaugeSwatchRows() const;
         double getGaugeSwatchStitches() const;

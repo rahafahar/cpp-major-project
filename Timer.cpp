@@ -1,5 +1,6 @@
 #include "Timer.h"
 
+#include <iostream>
 #include <stdexcept>
 
 namespace {
@@ -7,7 +8,7 @@ namespace {
 std::chrono::seconds presetDuration(int presetChoice) {
     switch (presetChoice) {
         case 1:
-            return std::chrono::minutes(20);
+            return std::chrono::minutes(1);
         case 2:
             return std::chrono::minutes(30);
         case 3:
@@ -149,5 +150,8 @@ void Timer::run() {
         remaining = Clock::duration::zero();
         running = false;
         finished = true;
+        lock.unlock();
+        std::cout << "\nTime is up!\nPress p to proceed.\n" << std::flush;
+        lock.lock();
     }
 }
