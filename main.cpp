@@ -2,6 +2,7 @@
 #include "Project.h"
 #include "GaugeSwatch.h"
 #include "Timer.h"
+#include "Planner.h"
 
 #include <iostream>
 
@@ -17,6 +18,7 @@ int main() {
     double patternSwatchLength;
     int stCount;
     int rowCount;
+    int projectRows;
 
 
     
@@ -45,6 +47,10 @@ int main() {
         cout << "Enter the size of your project: " ;
         cin >> userSize;
         userProject.setProjectSize(userSize);
+
+        cout << "Enter the total number of rows in the pattern: ";
+        cin >> projectRows;
+        userProject.setProjectRows(projectRows);
 
         cout <<  "What is the width of the gauge swatch on your pattern? " ;
         cin >> patternSwatchWidth;
@@ -135,6 +141,17 @@ int main() {
         userProject.recordPace(timer, rows);
         cout << "Your pace: " << userProject.getProjectPace()
              << " rows per minute." << endl;
+
+        double finishDays;
+        cout << "How many days until your intended finish date? ";
+        if (!(cin >> finishDays) || finishDays < 0) {
+            cerr << "Please enter a non-negative number of days." << endl;
+            return 1;
+        }
+
+        Planner planner(userProject);
+        planner.getPlan(finishDays);
+        cout << planner.setPlan(planner) << endl;
 
     return 0;
 }

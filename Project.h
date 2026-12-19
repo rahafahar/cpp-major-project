@@ -38,6 +38,8 @@ class Project{
         void setGaugeSwatch(GaugeSwatch * givenSwatch);
         double getGaugeSwatchRows() const;
         double getGaugeSwatchStitches() const;
+        int getProjectRows() const;
+        void setProjectRows(int rows);
         void displayProjectInfo();
         void calculate(const Timer& timer);
         void recordPace(const Timer& timer, double rows);

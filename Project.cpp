@@ -70,6 +70,14 @@ double Project::getGaugeSwatchStitches() const {
     return 0;
 }
 
+int Project::getProjectRows() const {
+    return pattern.getRowCount();
+}
+
+void Project::setProjectRows(int rows) {
+    pattern.setRowCount(rows);
+}
+
 void Project::displayProjectInfo() {
     cout << "This is your project information: " << endl;
     cout << "Project Name: "<< getProjectName() << endl;
@@ -82,7 +90,8 @@ void Project::displayProjectInfo() {
 
 void Project::calculate(const Timer& timer) {
     (void)timer;
-}|:               
+}
+               
 void Project::recordPace(const Timer& timer, double rows) {
     if (!timer.isFinished() || rows < 0) {
         return;
